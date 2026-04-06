@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Test Case Generator | Himanshu Kala</title>
+  <meta name="description" content="AI-powered test case generator built by Himanshu Kala — generate Positive, Negative and Edge Case test cases from a feature description using Google Gemini.">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background grid -->
+  <div class="bg-grid"></div>
+
+  <div class="container">
+
+    <!-- Header -->
+    <header class="site-header">
+      <a href="https://himanshukala.co.in/" class="logo">&lt;HK/&gt;</a>
+      <nav class="main-nav">
+        <a href="https://himanshukala.co.in/#projects">← Back to Portfolio</a>
+        <a href="https://github.com/Hkala402" target="_blank">GitHub</a>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="status-pill"><span class="dot"></span> AI TOOL · LIVE</div>
+      <h1>AI Test Case <span class="accent">Generator</span></h1>
+      <p class="tagline">&gt; Generate executable QA test cases from plain English using Google Gemini <span class="cursor">_</span></p>
+      <div class="powered">// powered by gemini 2.0 flash</div>
+    </section>
+
+    <!-- API Key Bar -->
+    <div class="api-bar">
+      <label for="apiKey">
+        <span class="label-num">01</span> // gemini_api_key
+      </label>
+      <input type="password" id="apiKey" placeholder="Paste your Gemini API key here..." autocomplete="off">
+      <div class="hint">
+        Get a free key at
+        <a href="https://aistudio.google.com/apikey" target="_blank">aistudio.google.com/apikey</a>
+        — your key never leaves your browser.
+      </div>
+    </div>
+
+    <!-- Main Grid -->
+    <div class="grid">
+
+      <!-- LEFT: Controls -->
+      <div class="panel">
+
+        <div class="step">
+          <div class="step-label"><span class="num">02</span> // describe_feature</div>
+          <h2>Describe the Feature</h2>
+          <textarea id="feature" placeholder="e.g. Login page with email and password. Users can log in with valid credentials..."></textarea>
+        </div>
+
+        <div class="step">
+          <div class="step-label"><span class="num">03</span> // quick_fill</div>
+          <div class="qf-grid">
+            <button class="qf-btn" data-example="login">LOGIN PAGE</button>
+            <button class="qf-btn" data-example="cart">ADD TO CART</button>
+            <button class="qf-btn" data-example="reg">REGISTRATION</button>
+            <button class="qf-btn" data-example="search">SEARCH BAR</button>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-label"><span class="num">04</span> // test_case_types</div>
+          <h2>Test Case Types</h2>
+          <label class="check-item">
+            <input type="checkbox" id="positive" checked>
+            <span>Positive</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="negative" checked>
+            <span>Negative</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="edge" checked>
+            <span>Edge Case</span>
+          </label>
+        </div>
+
+        <div class="step">
+          <div class="step-label"><span class="num">05</span> // count</div>
+          <h2>Number of Test Cases</h2>
+          <div class="slider-value" id="countValue">6</div>
+          <input type="range" id="count" min="3" max="15" value="6">
+          <div class="slider-bounds"><span>3</span><span>15</span></div>
+        </div>
+
+        <div class="step">
+          <div class="step-label"><span class="num">06</span> // output_format</div>
+          <h2>Output Format</h2>
+          <select id="format">
+            <option value="cards">Formatted Cards</option>
+            <option value="json">JSON</option>
+            <option value="table">Markdown Table</option>
+          </select>
+        </div>
+
+        <button class="generate-btn" id="generateBtn">
+          <span>Generate Test Cases</span>
+          <span class="arrow">→</span>
+        </button>
+
+        <div class="about-box">
+          <div class="step-label">// about_test_cases</div>
+          <p>
+            <strong>Positive:</strong> Valid inputs that should work<br>
+            <strong>Negative:</strong> Invalid inputs that should fail<br>
+            <strong>Edge Case:</strong> Boundary / unusual conditions
+          </p>
+        </div>
+      </div>
+
+      <!-- RIGHT: Output -->
+      <div class="panel output-panel">
+        <div class="output-header">
+          <div class="step-label">// generated_output</div>
+          <div class="terminal-dots">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+        <div id="output">
+          <div class="output-empty">
+            <div class="icon">&lt;/&gt;</div>
+            <p>Describe a feature and click generate<br>to create test cases</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div>
+        <a href="https://himanshukala.co.in/" class="logo-sm">&lt;HK/&gt;</a>
+        <span>AI QA Engineer · LLM Evaluation · AI Safety</span>
+      </div>
+      <div>© 2026 Himanshu Kala</div>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
